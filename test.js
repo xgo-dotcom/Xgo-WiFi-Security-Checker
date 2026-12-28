@@ -130,6 +130,18 @@ setTimeout(() => {
     check("suggested US$19", html.includes("US$19"));
     check("phone viewport meta", html.includes('name="viewport"'));
     check("no horizontal-scroll fixed widths", !/[^-]width:\s*(4\d\d|[5-9]\d\d)px/.test(html));
+    const specReadme = fs.readFileSync(__dirname + "/README.md", "utf8");
+    check("spec v1000 privacy note", html.includes("Local/offline-first privacy"));
+    check("spec data stays on device", html.includes("data stays on this device"));
+    check("spec no-overflow guard", html.includes("overflow-x:hidden") && html.includes("max-width:100%"));
+    check("spec focus visible", html.includes(":focus-visible"));
+    check("spec reduced motion", html.includes("prefers-reduced-motion"));
+    check("spec aria-current rail", html.includes('setAttribute("aria-current","page")'));
+    check("spec README section", specReadme.includes("## New specifications v1000.0"));
+    check("spec README guide+promo", specReadme.includes("guide.png") && specReadme.includes("promo.mp4"));
+    check("spec README permission rules", specReadme.includes("moelzy merges") && /[Aa]sk first/.test(specReadme) && specReadme.includes("All Rights Reserved"));
+    d.querySelector('#sideNav button[data-go="devices"]').click();
+    check("spec rail click sets aria-current", d.querySelector('#sideNav button[data-go="devices"]').getAttribute("aria-current") === "page" && d.getElementById("page-devices").classList.contains("active"));
     check("0 JS errors", errors.length === 0);
     if (errors.length) console.log(errors);
   } catch (e) { fail++; console.log("FAIL exception", e); }

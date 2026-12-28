@@ -63,6 +63,19 @@ section{display:none}section.active{display:block}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 14px}
 @media(max-width:420px){.card{padding:14px}.grid{grid-template-columns:1fr 1fr}}
 @media print{nav,.btn,header .badge{display:none!important}body{padding:0;background:#fff;color:#000}section{display:none!important}#page-report{display:block!important}.card{border:0;background:#fff;color:#000}.card p,.card li{color:#000}pre.report{background:#fff;color:#000}}
+
+/* New specifications v1000.0 (28 Dec 2026): phone-first, everything in line, no horizontal overflow at 390px */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,canvas,svg{max-width:100%;height:auto}
+table{max-width:100%}
+th,td{overflow-wrap:anywhere}
+input,select,textarea,button{max-width:100%}
+.card,.wrap,main,section{min-width:0}
+p,li,h1,h2,h3{overflow-wrap:break-word}
+.privacy-note{border:1px solid var(--line,var(--border,#333));border-left:4px solid var(--green,#2ee66b);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:13px;text-align:left}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:420px){.card{padding:14px}table{font-size:12px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -72,6 +85,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 14px}
   <div class="tag">Wi-Fi Security Checker · v1000.0 · Defensive only</div>
   <div class="badge">DEMO — NO REAL SCANNING</div>
 </header>
+<div class="privacy-note" role="note">🔒 <b>Local/offline-first privacy:</b> this single file makes no network calls and works offline after it loads. Passwords you test are scored on this device only and are never sent or stored; your checklist, quiz and snapshots stay in this browser's local storage — your data stays on this device. Demo only: no real Wi-Fi scanning, capturing or connecting.</div>
 <div class="term" id="term" aria-live="polite"><span class="p">xgo@home:~$</span> wifi-check --defensive --v1000
 <span class="c">[ok]</span> Dashboard, quiz, devices, report and settings loaded
 <span class="c">[ok]</span> Router checklist + password checker ready
@@ -300,15 +314,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 14px}
 </div>
 
 <nav id="sideNav" aria-label="Pages">
-  <button data-go="home" class="active"><span>⌂</span>Home</button>
-  <button data-go="spot"><span>◎</span>Spot fake</button>
-  <button data-go="router"><span>✓</span>Router</button>
-  <button data-go="password"><span>🔑</span>Password</button>
-  <button data-go="devices"><span>▣</span>Devices</button>
-  <button data-go="report"><span>▤</span>Report</button>
-  <button data-go="settings"><span>⚙</span>Settings</button>
-  <button data-go="help"><span>!</span>Help</button>
-  <button data-go="about"><span>i</span>About</button>
+  <button type="button" data-go="home" class="active" aria-current="page"><span>⌂</span>Home</button>
+  <button type="button" data-go="spot"><span>◎</span>Spot fake</button>
+  <button type="button" data-go="router"><span>✓</span>Router</button>
+  <button type="button" data-go="password"><span>🔑</span>Password</button>
+  <button type="button" data-go="devices"><span>▣</span>Devices</button>
+  <button type="button" data-go="report"><span>▤</span>Report</button>
+  <button type="button" data-go="settings"><span>⚙</span>Settings</button>
+  <button type="button" data-go="help"><span>!</span>Help</button>
+  <button type="button" data-go="about"><span>i</span>About</button>
 </nav>
 
 <script>
@@ -362,7 +376,7 @@ function read(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v===null
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function go(page){
   document.querySelectorAll("section").forEach(function(s){s.classList.toggle("active",s.id==="page-"+page)});
-  document.querySelectorAll("#sideNav button").forEach(function(b){b.classList.toggle("active",b.dataset.go===page)});
+  document.querySelectorAll("#sideNav button").forEach(function(b){var on=b.dataset.go===page;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   var activeBtn=document.querySelector("#sideNav button.active");
   if(activeBtn&&activeBtn.scrollIntoView){try{activeBtn.scrollIntoView({block:"nearest"})}catch(e){}}
   if(page==="report")renderReport();
