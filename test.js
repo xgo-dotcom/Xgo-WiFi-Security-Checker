@@ -17,7 +17,7 @@ setTimeout(() => {
     check("copyright footer", html.includes("© 2026 Joel Garland / Xgo"));
     check("demo labelled", html.includes("DEMO — NO REAL SCANNING") && html.includes("DEMO DATA ONLY") && html.includes("DEMO SUMMARY"));
     check("no fetch/network calls", !/fetch\(|XMLHttpRequest|WebSocket/.test(html));
-    check("9 pages", d.querySelectorAll("section").length === 9);
+    check("9 pages", d.querySelectorAll("section:not(#xgo-subscribe)").length === 9 && !!d.getElementById("xgo-subscribe"));
     check("9 left-rail nav buttons", d.querySelectorAll("#sideNav button").length === 9);
     check("no bottom nav left", !d.getElementById("bottomNav") && !html.includes("bottomNav"));
     check("nav is left vertical scroll rail",
@@ -127,7 +127,7 @@ setTimeout(() => {
     d.getElementById("clearHistoryBtn").click();
     check("history cleared", d.getElementById("historyList").textContent.includes("No snapshots yet"));
     check("honest limits in about", /does <b>not<\/b> scan/.test(html) && /Defensive only/.test(html));
-    check("suggested US$19", html.includes("US$19"));
+    check("suggested A$20/month", html.includes("A$20/month"));
     check("phone viewport meta", html.includes('name="viewport"'));
     check("no horizontal-scroll fixed widths", !/[^-]width:\s*(4\d\d|[5-9]\d\d)px/.test(html));
     const specReadme = fs.readFileSync(__dirname + "/README.md", "utf8");
